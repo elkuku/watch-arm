@@ -1,0 +1,19 @@
+partdown 2
+assembly "Watch and ring arm" {
+  use plate = part("plate.part")
+  use rim = part("broken_rim.part")
+  use arm = part("arm.part")
+  use arm_screw = part("arm_screw.part")
+  use key = part("wrist_key.part")
+  use hand = part("hand.part")
+
+  // The plate's sloped edge traps the rim against the wall
+  joint rim_seat = fixed(plate.wall_center, rim.wall_center, same_way: true)
+  joint arm_mount = fixed(plate.arm_seat, arm.base_center, same_way: true)
+  joint screw_mount = fixed(arm.screw_seat, arm_screw.head, same_way: true)
+  fit screw_grip = threaded(arm_screw, plate, pitch: 2)
+  // The hand and its glued key pull straight out along the arm
+  joint pull_off = prismatic(arm.wrist, hand.wrist, limit: 0..90, at: 0)
+  joint key_glue = fixed(hand.wrist, key.seam, same_way: true)
+  pose hand_off = [pull_off: 60]
+}

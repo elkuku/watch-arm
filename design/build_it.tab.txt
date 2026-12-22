@@ -1,0 +1,212 @@
+{
+ "title": "Build it",
+ "about": "Print the parts and mount the arm",
+ "show": "build",
+ "format": "2.120",
+ "buy": [
+  {
+   "name": "Ivory or bone matte PLA",
+   "note": "For the arm, hand and key. About {(arm.grams + key.grams + hand.grams) as mass}, plus brims",
+   "count": 1
+  },
+  {
+   "name": "White matte PLA, or your wall's color",
+   "note": "For the broken rim. About {rim.grams as mass}",
+   "count": 1
+  },
+  {
+   "name": "Dark brown or black matte PLA",
+   "note": "For the plate, which shows as the dark inside of the hole. About {plate.grams as mass}",
+   "count": 1
+  },
+  {
+   "name": "Pan-head screws, 4 x 50 mm",
+   "note": "For the wall. Heads must be under {plate.head_d as length} wide",
+   "count": 4
+  },
+  {
+   "name": "Wall plugs",
+   "note": "To suit your wall and the 4 mm screws",
+   "count": 4
+  },
+  {
+   "name": "Two-part epoxy",
+   "note": "A small pack",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Drill and a bit to suit the plugs",
+  "Spirit level and pencil",
+  "Screwdriver with a shaft at least 100 mm long and under 14 mm thick",
+  "Fine sandpaper"
+ ],
+ "making": [
+  {
+   "parts": [
+    "plate.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the wall plate",
+     "note": "Back face down. No supports: the post leans, but not too far. In a dark color.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "broken_rim.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the broken rim",
+     "note": "Flat side down. No supports. It is about 226 mm across, so center it, with no brim.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "arm.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the arm standing up",
+     "note": "Wrist down, with a wide brim, since it stands on a small foot. No supports: the hollows have sloped roofs, and the screw's flat seat prints as short bridges.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wrist_key.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the wrist key",
+     "note": "Lying flat, so it is stronger across the wrist.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hand.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the hand fingers up",
+     "note": "Wrist down, with a wide brim. No supports: the fingers rise steeply enough and the pocket has a sloped roof.",
+     "by": "print"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Try the key in both parts",
+   "note": "Before any glue. It fits one way round, by its big cut corner. It should slide easily in the arm. If it sticks, sand the {key.in_arm as length} end lightly.",
+   "show": [
+    "key"
+   ]
+  },
+  {
+   "title": "Set the plate into the rim",
+   "note": "Push it in from the front until the two backs are level. It goes in one way round. Rub any sharp print edges on the rim with sandpaper.",
+   "show": [
+    "rim"
+   ],
+   "moves": [
+    {
+     "add": "plate",
+     "on": "rim",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Mark and drill the wall",
+   "note": "Hold both to the wall with the post leaning up and to the right. Mark the four holes. Check for pipes and cables, then drill and push in the plugs.",
+   "show": [
+    "plate"
+   ],
+   "mark": {
+    "parts": [
+     "plate"
+    ],
+    "on": "plate",
+    "from": "-y"
+   }
+  },
+  {
+   "title": "Screw the plate to the wall",
+   "note": "Do this before adding the arm, which gets in the way of the screws. The plate's sloped edge holds the rim on.",
+   "show": [
+    "plate"
+   ]
+  },
+  {
+   "title": "Slide the arm onto the post",
+   "note": "Slide it down along the line of the post until it sits flat on the plate. It goes on one way round.",
+   "moves": [
+    {
+     "add": "arm",
+     "on": "plate",
+     "from": [
+      0.55667,
+      -0.66341,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw the arm on through the wrist",
+   "note": "Take the hand off if it's on. Put the wide washer on the 5 x 50 mm screw, drop them down the hole in the wrist and turn until snug. Stop there, or the plastic thread can strip. Check that it's still snug every few months.",
+   "moves": [
+    {
+     "add": "arm_screw",
+     "on": "plate",
+     "from": [
+      0.55667,
+      -0.66341,
+      0.5
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Glue the key into the hand",
+   "note": "Epoxy on the {key.in_hand as length} end only. Push it in until it stops, with {key.in_arm as length} sticking out. Wipe off anything that squeezes out, and let it cure fully before it goes near the arm.",
+   "moves": [
+    {
+     "add": "key",
+     "on": "hand",
+     "from": [
+      -0.557,
+      0.663,
+      -0.5
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Slide the hand on, without glue",
+   "note": "Pull it straight out along the arm to take watches on and off. Rings go on the fingers.",
+   "moves": [
+    {
+     "add": "hand",
+     "on": "arm",
+     "from": [
+      0.557,
+      -0.663,
+      0.5
+     ]
+    }
+   ]
+  }
+ ]
+}

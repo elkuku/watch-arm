@@ -1,0 +1,31 @@
+partdown 2
+part "Wall plate" {
+  // Dark floor of the hole, with the post that carries the arm. Its sloped edge clamps the broken rim to the wall.
+  material "PLA"
+  color "#57514b"
+  made by print(walls: 6, infill: 60)
+  param thick: length = 10 in 10..10 "Plate thickness, matched to the rim"
+  param screw_d: length = 4.5 in 3.5..6 "Wall screw hole"
+  param head_d: length = 12 in 8..14 "Wall screw head recess"
+  let seat_x = -6
+  let seat_z = -6
+
+  // Irregular outline, wider at the front than at the wall. The rim is made to match it.
+  sketch at_wall on xz { outline = polygon([[51.82, 45.99], [34.26, 60.21], [10.87, 68.53], [-6.23, 62.59], [-23.82, 53.52], [-38.36, 41.77], [-48.44, 30.67], [-63.46, 13.47], [-69.31, -8.34], [-65.93, -32.21], [-55.29, -44.79], [-37.8, -61.72], [-18.26, -68.07], [9.25, -64.5], [25.51, -53.91], [35.57, -44.51], [56.71, -28.4], [67.73, -10.39], [71.3, 8.8], [66.04, 30.46]]) }
+  sketch at_front on xz(thick) { outline = polygon([[57.06, 50.64], [37.72, 66.29], [11.97, 75.44], [-6.92, 69.56], [-26.66, 59.92], [-43.09, 46.93], [-54.35, 34.41], [-70.31, 14.92], [-76.26, -9.18], [-72.22, -35.28], [-60.73, -49.19], [-41.46, -67.69], [-20.08, -74.83], [10.24, -71.43], [28.5, -60.24], [39.94, -49.98], [62.97, -31.53], [74.64, -11.45], [78.25, 9.66], [72.39, 33.39]]) }
+  plate = loft([at_wall, at_front])
+
+  // Post that runs up inside the arm
+  boss = import("boss.part", origin: [-seat_x, thick, -seat_z])
+
+  // Four screws into the wall, heads sunk below the floor, just outside the arm
+  wall_screws = hole(plate.end, at: [[11.0617, 61.0133], [-62.0736, -8.70884], [63.2586, 4.39656], [2.54338, -58.2023]], d: screw_d, counterbore_d: head_d, counterbore_depth: 3.5)
+
+  // Pilot for the 5 x 50 mm wood screw that holds the arm
+  frame arm_seat = place(origin: [seat_x, -thick, seat_z], z: [0.55667, -0.66341, 0.50000], x: [0.42027, -0.29428, -0.85836])
+  sketch pilot_plan on arm_seat { outline = circle(d: 3.8) }
+  arm_pilot = cut(pilot_plan, depth: 34, from: -62)
+
+  frame wall_center = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

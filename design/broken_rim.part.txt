@@ -1,0 +1,12 @@
+partdown 2
+part "Broken wall rim" {
+  // Ring of cracked plaster round the hole. The plate's sloped edge holds it to the wall, so it needs no glue.
+  // why: every broken edge is at least 3 mm wide with a small bevel, so none is sharp to touch
+  material "PLA"
+  color "#efece5"
+  made by print(walls: 3, infill: 10)
+  // rough: fixed shape made for the plate's outline; it does not follow the plate's sizes
+  rim = import("broken_rim.stl")
+  frame wall_center = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

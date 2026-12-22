@@ -1,0 +1,67 @@
+{
+ "title": "Stress test",
+ "format": "2.121",
+ "target": 3,
+ "body": "plate",
+ "dependsOn": [
+  "arm",
+  "hand"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "d5uof543529111713:brc3r,d551h,j49yy,qchl7 bigpc tntfp 0.358 7000000 0 128 -162.7 126.8,v46oo t3dn1 guj63 0.393 6540000 0 25.2 -46.6 20.9",
+  "touchedWhenRun": [0,0,0,0,0.57,1],
+  "ranOn": "d5uof543529111713z 2350324506 1136438562 [0,0,1] 2283869533 1"
+ },
+ "partBox": [
+  [-76.26,-63.28,-74.83],
+  [78.25,0,75.44]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Top screw",
+   "faces": [
+    "wall_screws flat [0,-1,0] from [5.06,-6.5,55.01] to [17.06,-6.5,67.01] 0t7z-dhi1-67-1n48-u6yi-@mdzy"
+   ]
+  },
+  {
+   "name": "Left screw",
+   "faces": [
+    "wall_screws flat [0,-1,0] from [-68.07,-6.5,-14.71] to [-56.07,-6.5,-2.71] 0t7z-b0ih-67-n6fl-yay4-@ninb"
+   ]
+  },
+  {
+   "name": "Right screw",
+   "faces": [
+    "wall_screws flat [0,-1,0] from [57.26,-6.5,-1.6] to [69.26,-6.5,10.4] 0t7z-rhkp-67-yay4-n6fl-@xmss"
+   ]
+  },
+  {
+   "name": "Bottom screw",
+   "faces": [
+    "wall_screws flat [0,-1,0] from [-3.46,-6.5,-64.2] to [8.54,-6.5,-52.2] 0t7z-r8c9-67-u6yi-1n48-@6ncd"
+   ]
+  },
+  {
+   "name": "Wall",
+   "faces": [
+    "plate flat [0,1,0] from [-69.31,0,-68.07] to [71.3,0,68.53] 0t7z-lpm3-70-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on the hand",
+   "faces": [
+    "boss flat [0.56,-0.66,0.5] from [12.08,-62.85,5.2] to [44.16,-35.39,43.03] 0t7z-lpm3-93"
+   ],
+   "through": [127.6,-169.2,114],
+   "newtons": [0,0,-98.0665]
+  }
+ ]
+}
