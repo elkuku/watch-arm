@@ -4,10 +4,11 @@ part "Forearm" {
   color "#e6dfd2"
   made by print(walls: 5, infill: 35)
   use key = part("wrist_key.part")
+  use plate = part("plate.part")
   param length: length = 150 in 130..175 "Plate to wrist seam"
   param wrist_w: length = 58 in 50..66 "Wrist width"
   param wrist_t: length = 42 in 36..50 "Wrist thickness"
-  param bore_d: length = 16 in 13..17 "Screwdriver and washer hole"
+  param glue_gap: length = 0.3 in 0.15..0.5 "Gap per side round the post, for epoxy"
   let w = wrist_w
   let t = wrist_t
   let l = length
@@ -42,26 +43,17 @@ part "Forearm" {
   socket = cut(loft: [socket_low, socket_high])
   socket_roof = cut(loft: [socket_high, socket_peak])
 
-  // Hollow over the boss on the plate
-  boss_hollow = cut(import: "boss.part", origin: place(origin: [l * 0.55667, l * -0.66341, l * 0.50000], z: [0.55667, -0.66341, 0.50000], x: [0.42027, -0.29428, -0.85836]), gap: 0.3)
+  // Hole for the plate's post, with the same flat side, with room for epoxy all round and 1 mm at its end
+  frame hole_mouth = place(origin: [0, 0, -l - 32], z: [0, 0, -1], x: [1, 0, 0])
+  sketch hole_plan on hole_mouth { outline = circle(d: plate.post_d + 2 * glue_gap, center: [0, -2]) - rect(plate.post_d + 4, 20, center: [0, plate.post_d / 2 - 2 - plate.post_flat + glue_gap + 10]) }
+  post_hole = cut(hole_plan, depth: plate.post_len + 33)
 
-  // Way in for a long screwdriver, down to a flat seat for a wide washer
-  // why: a flat seat under a washer spreads the screw's pull, where a cone would wedge the arm open
-  let seat = -l + 80
-  sketch bore_half on xz { half = rect(bore_d / 2, -seat + 1, center: [bore_d / 4, (seat + 1) / 2]) }
-  screw_way = cut(bore_half, axis: y)
-
-  sketch shank_half on xz { half = rect(2.75, l + seat + 1, center: [1.375, (seat + 1 - l) / 2]) }
-  shank_way = cut(shank_half, axis: y)
-
-  // why: two shallow steps, one layer each, let the flat seat print as short straight bridges with no support
-  sketch step_one on xy(seat) { slit = rect(5.5, bore_d - 0.6) }
-  first_step = cut(step_one, depth: 0.2)
-  sketch step_two on xy(seat) { square = rect(5.5, 5.5) }
-  second_step = cut(step_two, depth: 0.4)
+  // Air hole from the post hole up to the key's socket
+  // why: the post fills its hole, so trapped air would push the arm back off the wet glue
+  sketch vent_plan on xy(-key.in_arm - 6) { outline = circle(d: 4) }
+  vent = cut(vent_plan, depth: length - key.in_arm - 6 - plate.post_len)
 
   frame print_bed = place(seam.floor, at: [0, 0])
   frame base_center = place(origin: [0, 0, -l], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_seat = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
   frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

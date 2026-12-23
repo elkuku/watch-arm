@@ -1,12 +1,25 @@
 partdown 2
 part "Broken wall rim" {
-  // Ring of cracked plaster round the hole. The plate's sloped edge holds it to the wall, so it needs no glue.
-  // why: every broken edge is at least 3 mm wide with a small bevel, so none is sharp to touch
+  // Ring of cracked plaster round the hole. It goes on last, hangs on the plate's top tab and hides the four wall screws.
   material "PLA"
   color "#efece5"
   made by print(walls: 3, infill: 10)
   // rough: fixed shape made for the plate's outline; it does not follow the plate's sizes
   rim = import("broken_rim.stl")
+
+  // Slots in the back for the plate's tabs, with 3 mm to spare below each tab, so the rim can swing in from its top hook
+  sketch slot_plan on xz(10.4) { left = rect(50.8, 27.8, center: [-65, 20.5])
+    right = rect(50.8, 27.8, center: [65, -23.5])
+    bottom = rect(24.8, 53.8, center: [-6, -66.5]) }
+  slots = cut(slot_plan, depth: 11.4)
+
+  // Top slot. Its lip at the wall goes behind the tab's overhanging edge. The bottom then swings in, which stops the rim lifting off.
+  sketch lip_wall on xz { outline = rect(28.8, 49.8, center: [-12, 61.5]) }
+  sketch lip_front on xz(6) { outline = rect(28.8, 55.8, center: [-12, 64.5]) }
+  hook_slope = cut(loft: [lip_wall, lip_front])
+  sketch hook_plan on xz(10.4) { outline = rect(28.8, 55.8, center: [-12, 64.5]) }
+  hook_slot = cut(hook_plan, depth: 4.4)
+
   frame wall_center = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

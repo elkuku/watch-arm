@@ -31,15 +31,16 @@
   },
   {
    "name": "Two-part epoxy",
-   "note": "A small pack",
+   "note": "A small pack, slow setting (30 minutes or more). It glues the arm to the plate and the key into the hand",
    "count": 1
   }
  ],
  "tools": [
   "Drill and a bit to suit the plugs",
   "Spirit level and pencil",
-  "Screwdriver with a shaft at least 100 mm long and under 14 mm thick",
-  "Fine sandpaper"
+  "Straight screwdriver with a shaft at least 100 mm long, to reach past the arm",
+  "Sandpaper, coarse and fine",
+  "Books or a box to prop the arm while the glue cures"
  ],
  "making": [
   {
@@ -49,7 +50,7 @@
    "steps": [
     {
      "title": "Print the wall plate",
-     "note": "Back face down. No supports: the post leans, but not too far. In a dark color.",
+     "note": "Back face down. No supports: the post and the top tab lean, but not too far. In a dark color.",
      "by": "print"
     }
    ]
@@ -61,7 +62,7 @@
    "steps": [
     {
      "title": "Print the broken rim",
-     "note": "Flat side down. No supports. It is about 226 mm across, so center it, with no brim.",
+     "note": "Flat side down. No supports: the slots in its back print as short bridges. It nearly fills the bed, so center it, with no brim.",
      "by": "print"
     }
    ]
@@ -73,7 +74,7 @@
    "steps": [
     {
      "title": "Print the arm standing up",
-     "note": "Wrist down, with a wide brim, since it stands on a small foot. No supports: the hollows have sloped roofs, and the screw's flat seat prints as short bridges.",
+     "note": "Wrist down, with a wide brim, since it stands on a small foot. No supports: the hollows open upward or have sloped roofs.",
      "by": "print"
     }
    ]
@@ -105,29 +106,42 @@
  ],
  "steps": [
   {
-   "title": "Try the key in both parts",
-   "note": "Before any glue. It fits one way round, by its big cut corner. It should slide easily in the arm. If it sticks, sand the {key.in_arm as length} end lightly.",
+   "title": "Try every joint before gluing",
+   "note": "Slide the arm onto the post, with the flat side in its hole over the flat side of the post. It goes on one way only, and should sit flat on the plate all round. Then try the key in the hand and arm. If anything sticks, sand it lightly.",
    "show": [
     "key"
    ]
   },
   {
-   "title": "Set the plate into the rim",
-   "note": "Push it in from the front until the two backs are level. It goes in one way round. Rub any sharp print edges on the rim with sandpaper.",
+   "title": "Glue the arm to the plate",
+   "note": "Roughen the post, the inside of the arm and both flat faces with coarse sandpaper, and wipe off the dust. Spread a thin coat of epoxy on the post and the plate around it. Line up the two flat sides, press the arm down until it sits flat all round, and wipe off the excess. Keep glue out of the key's socket. This joint is permanent.",
    "show": [
-    "rim"
+    "plate"
    ],
    "moves": [
     {
-     "add": "plate",
-     "on": "rim",
-     "from": "-y"
+     "add": "arm",
+     "on": "plate",
+     "from": [
+      0.55667,
+      -0.66341,
+      0.5
+     ],
+     "glue": true
     }
    ]
   },
   {
+   "title": "Prop it up and let it cure",
+   "note": "Lay the plate flat with the arm leaning over it, and prop the arm so it can't tip or lift. Leave it for the full cure time on the pack, often a day, before it carries anything.",
+   "show": [
+    "plate",
+    "arm"
+   ]
+  },
+  {
    "title": "Mark and drill the wall",
-   "note": "Hold both to the wall with the post leaning up and to the right. Mark the four holes. Check for pipes and cables, then drill and push in the plugs.",
+   "note": "Leave the hand and rim off. Hold the plate to the wall with the arm leaning up and to the right, and the tab with the sloping end at the top. Mark through the four holes with a long, thin pencil or nail. Check for pipes and cables, then drill and push in the plugs.",
    "show": [
     "plate"
    ],
@@ -140,40 +154,26 @@
    }
   },
   {
-   "title": "Screw the plate to the wall",
-   "note": "Do this before adding the arm, which gets in the way of the screws. The plate's sloped edge holds the rim on.",
+   "title": "Screw it to the wall",
+   "note": "Put in all four screws until their heads sit below the face of the plate, or the rim won't go on. Each one can be reached straight from the front, past the arm.",
    "show": [
-    "plate"
+    "plate",
+    "arm"
    ]
   },
   {
-   "title": "Slide the arm onto the post",
-   "note": "Slide it down along the line of the post until it sits flat on the plate. It goes on one way round.",
+   "title": "Hang the rim over the screws",
+   "note": "Rub any sharp print edges with sandpaper first. With the hand off, pass the rim over the arm, top edge up. Tilt its bottom about 4 cm away from the wall, hook its top slot over the plate's top tab, then swing the bottom in flat. No glue. To reach the screws again, swing the bottom out first, then lift.",
    "moves": [
     {
-     "add": "arm",
+     "add": "rim",
      "on": "plate",
      "from": [
-      0.55667,
-      -0.66341,
-      0.5
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Screw the arm on through the wrist",
-   "note": "Take the hand off if it's on. Put the wide washer on the 5 x 50 mm screw, drop them down the hole in the wrist and turn until snug. Stop there, or the plastic thread can strip. Check that it's still snug every few months.",
-   "moves": [
-    {
-     "add": "arm_screw",
-     "on": "plate",
-     "from": [
-      0.55667,
-      -0.66341,
+      0.557,
+      -0.663,
       0.5
      ],
-     "by": "screw"
+     "by": "snap"
     }
    ]
   },
