@@ -33,12 +33,25 @@ Set up for an Anycubic Kobra S1 (250 × 250 × 250 mm bed, 0.4 mm nozzle). Every
 | Plate | Dark brown or black | 229 g | 6 | 60% | 0.2 mm | Back face down |
 | Rim | White or wall color | 98 g | 3 | 10% | 0.2 mm | Flat side down, centered, no brim |
 
-- **Print the test piece first:** [`test-piece/twist-lock-test.3mf`](test-piece/twist-lock-test.3mf), about 67 g. It has the key and the last 40 mm of the wrist, open at the back so you can see the lugs lock. The key should turn by hand and not pull out once turned. If it does, you can use that key in the real hand.
-- If the test piece is too tight or too loose, change `slide_gap` in the key (now 0.3 mm per side) before printing the arm.
-- [`test-piece/straight-key-test.3mf`](test-piece/straight-key-test.3mf), about 70 g, is the same test for the earlier joint, whose key slides straight in and out without locking. It's only for comparing the two: that key doesn't fit the current arm.
+- Print a [test piece](#test-pieces) before the arm and hand.
 - The plate, rim, arm and key have all changed since the first version. Don't mix them with older prints of any of the four.
-- Check in the slicer that the walls and infill match this table. Some slicers ignore the settings in a 3MF, and the strength estimates depend on them.
+- Check in the slicer that the walls and infill match this table. Some slicers ignore the settings in a 3MF, and the strength depends on them.
 - The rim is 224 × 223 mm, so it nearly fills the bed. The slots in its back print as bridges of up to 33 mm.
+
+### Test pieces
+
+Small prints of just the wrist joint, to check the fit on your printer before the big parts. Each has a key and the last 40 mm of the wrist, open at the back.
+
+![Twist lock test piece on the left, straight key test piece on the right](test-piece/test-pieces.png)
+
+| Test piece | What to check | Filament |
+|---|---|---|
+| [Twist lock](test-piece/twist-lock-test.3mf) (left), used in the current arm | The key turns by hand until it stops, and doesn't pull out once turned | about 67 g |
+| [Straight key](test-piece/straight-key-test.3mf) (right), the earlier joint | The key slides in and out easily without wobbling much | about 70 g |
+
+- If the twist lock fits well, you can use its key in the real hand.
+- If it's too tight or too loose, change `slide_gap` in the key (now 0.3 mm per side) before printing the arm.
+- The straight key is only for comparison. It doesn't fit the current arm.
 
 ## Shopping list
 
@@ -59,18 +72,40 @@ Set up for an Anycubic Kobra S1 (250 × 250 × 250 mm bed, 0.4 mm nozzle). Every
 7. **Glue the key into the hand.** Epoxy on the flat bar end only, 28 mm long. It goes in one way round, by its big cut corner. Push until it stops, with 34 mm of the round end sticking out. Keep glue off the round end and the lugs, and let it cure fully.
 8. **Twist the hand on, without glue.** Watches first, then the hand: push it in turned 45° counterclockwise, then turn it clockwise until the wrist lines up. Rings go on the fingers.
 
+## Wrist joint options
+
+Five ways to join the hand and the arm were compared as concept models. The arm uses number 1.
+
+![Cutaway models of five wrist joints: twist, click, snap, dowels and magnets](joint-options.png)
+
+| Joint | How it works | Good | Not so good |
+|---|---|---|---|
+| **1 Twist** (used) | Push in and turn until it locks | Meant not to pull straight off, no extra parts | The hand turns at every watch change |
+| 2 Click | Straight key with a sprung ball that clicks into a dimple | Pulls straight off | Holds only lightly, needs a ball spring plunger |
+| 3 Snap | Two springy printed arms hook in | Clicks in, no extra parts | PLA clips can wear or snap |
+| 4 Dowels | Two wooden dowels slide into holes | Simplest to print | Held only by friction and weight |
+| 5 Magnets | Short key with magnets at the seam | Easiest to use | Can upset mechanical watches |
+
+The concept model of the twist lock turned 60°. The real one turns 45°.
+
 ## Estimated strength
 
-**The current version hasn't been tested.** These figures are from the one before, whose post was fully round and whose hand slid straight on. The post now has a flat side, so it is slightly slimmer, and the twist lock leaves the arm's wall about 4 mm thick at the wrist. The target was 3 times what's needed.
+**The current version hasn't been tested.** These figures are for an earlier one, with a fully round post and a straight key. The target was 3 times what's needed.
 
 | Load | Part | Estimate |
 |---|---|---|
 | 10 kg pull on the knuckles | Plate and post | 3.2 times |
 | 1.5 kg left on for 1,000 hours | Plate and post | 4.2 times |
 
-The arm itself was not retested after the change to glue. The earlier screwed-on arm came out at about 3.3 times in a rough check, but the new one is thinner beside the post (6 mm at its thinnest), so it may be a little weaker there. The glue joint is only a hand estimate: about 0.5 MPa under the 10 kg pull, which is low for epoxy on roughened PLA.
+What has changed or was never tested:
 
-In that pull the top wall screw takes about 18 kg, mostly straight out of the wall, so choose good plugs. Not tested: the twist lock's strength and wear, the rim's hook, wall plugs, knocks and heat. Try it with something inexpensive before a valuable watch.
+- **Post:** it now has a flat side, so it is slightly slimmer than the one measured.
+- **Arm:** only checked roughly, in the first screwed-on version (about 3.3 times). It is now thinner in places: 6 mm beside the post and about 4 mm at the wrist opening.
+- **Glue joint:** a hand estimate only, about 0.5 MPa under the 10 kg pull. That is low for epoxy on roughened PLA.
+- **Wall plugs:** in the 10 kg pull the top screw takes about 18 kg, mostly straight out of the wall, so choose good plugs.
+- **Not tested at all:** the twist lock, the rim's hook, the plugs themselves, knocks and heat.
+
+Try it with something inexpensive before a valuable watch.
 
 ## Files
 
@@ -82,6 +117,7 @@ In that pull the top wall screw takes about 18 kg, mostly straight out of the wa
 | [`watch-arm-3-arm-hand-key-ivory.3mf`](watch-arm-3-arm-hand-key-ivory.3mf) | Arm, hand and key, with print settings |
 | `plate.stl`, `rim.stl`, `arm.stl`, `hand.stl`, `key.stl` | One piece each, without settings |
 | [`test-piece/`](test-piece) | Small test prints of the twist lock and the earlier straight key, with their sources |
+| [`joint-options.png`](joint-options.png) | Picture of the wrist joints compared above |
 | [`design/`](design) | Editable source in Partdown, the text CAD format of Claude's 3D Builds |
 | [`design/scripts/`](design/scripts) | `gen.py` writes the hand, and `rim.py` the plate and rim. Run them from inside that folder |
 | [`guide-source/`](guide-source) | HTML and pictures behind the PDF |
