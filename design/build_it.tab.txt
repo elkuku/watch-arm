@@ -85,8 +85,8 @@
    ],
    "steps": [
     {
-     "title": "Print the wrist key",
-     "note": "Lying flat, so it is stronger across the wrist.",
+     "title": "Print the twist key",
+     "note": "Lying on its flat side, with both lugs on the bed. It is stronger across the wrist this way, and needs no supports. Print it before the arm and hand, and try it in a test piece of the socket.",
      "by": "print"
     }
    ]
@@ -107,7 +107,7 @@
  "steps": [
   {
    "title": "Try every joint before gluing",
-   "note": "Slide the arm onto the post, with the flat side in its hole over the flat side of the post. It goes on one way only, and should sit flat on the plate all round. Then try the key in the hand and arm. If anything sticks, sand it lightly.",
+   "note": "Slide the arm onto the post, with the flat side in its hole over the flat side of the post. It goes on one way only, and should sit flat on the plate all round. Then try the key: push it into the arm with its lugs in the slots, and turn it clockwise until it stops. It should turn by hand and not pull out. If anything sticks, sand it lightly.",
    "show": [
     "key"
    ]
@@ -179,7 +179,7 @@
   },
   {
    "title": "Glue the key into the hand",
-   "note": "Epoxy on the {key.in_hand as length} end only. Push it in until it stops, with {key.in_arm as length} sticking out. Wipe off anything that squeezes out, and let it cure fully before it goes near the arm.",
+   "note": "Epoxy on the flat bar end only, {key.in_hand as length} long. It goes in one way round, by its big cut corner. Push it in until it stops, with {key.in_arm as length} of the round end sticking out. Keep glue off the round end and the lugs, and let it cure fully before it goes near the arm.",
    "moves": [
     {
      "add": "key",
@@ -194,17 +194,18 @@
    ]
   },
   {
-   "title": "Slide the hand on, without glue",
-   "note": "Pull it straight out along the arm to take watches on and off. Rings go on the fingers.",
+   "title": "Twist the hand on, without glue",
+   "note": "Hold the hand turned {key.lock_turn as angle} counterclockwise, as you look at it from the fingertips. Push it in until the wrist closes, then turn it clockwise until it stops and the wrist lines up. To change a watch, turn it back and pull straight out. Rings go on the fingers.",
    "moves": [
     {
-     "add": "hand",
+     "add": "key",
      "on": "arm",
      "from": [
       0.557,
       -0.663,
       0.5
-     ]
+     ],
+     "by": "snap"
     }
    ]
   }

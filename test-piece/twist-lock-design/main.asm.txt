@@ -1,0 +1,6 @@
+partdown 2
+assembly "Twist lock test" {
+  use socket = part("wrist_test.part")
+  use key = part("wrist_key.part")
+  joint twist = cylindrical(socket.wrist, key.seam, limit: 0..45 deg, at: 0 deg, limit_z: 0..60, at_z: 0)
+}

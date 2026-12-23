@@ -10,8 +10,8 @@ assembly "Watch and ring arm" {
   joint rim_seat = fixed(plate.wall_center, rim.wall_center, same_way: true)
   // Glued for good: the arm's foot sits flat on the plate, over the post
   joint arm_mount = fixed(plate.arm_seat, arm.base_center, same_way: true)
-  // The hand and its glued key pull straight out along the arm
-  joint pull_off = prismatic(arm.wrist, hand.wrist, limit: 0..90, at: 0)
+  // Twist lock: turn the hand 45 degrees counterclockwise, then pull it straight out along the arm
+  joint twist = cylindrical(arm.wrist, hand.wrist, limit: 0..45 deg, at: 0 deg, limit_z: 0..90, at_z: 0)
   joint key_glue = fixed(hand.wrist, key.seam, same_way: true)
-  pose hand_off = [pull_off: 60]
+  pose hand_off = [twist: 45 deg, twist.z: 60]
 }

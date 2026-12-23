@@ -1,0 +1,51 @@
+partdown 2
+part "Wall plate" {
+  // Dark floor of the hole, with the post that carries the arm. Four tabs hold the wall screws, out of sight under the rim.
+  material "PLA"
+  color "#57514b"
+  made by print(walls: 6, infill: 60)
+  param thick: length = 10 in 10..10 "Plate thickness, matched to the rim"
+  param screw_d: length = 4.5 in 3.5..6 "Wall screw hole"
+  param head_d: length = 12 in 8..14 "Wall screw head recess"
+  param post_d: length = 50 in 30..50 "Post diameter"
+  param post_flat: length = 5 in 3..8 "How deep the flat on the post is cut"
+  param post_len: length = 45 in 30..50 "How far the post runs up the arm"
+  let seat_x = -6
+  let seat_z = -6
+
+  // Irregular floor, wider at the wall than at the front, so the rim drops over it
+  sketch at_wall on xz { outline = polygon([[79.78, 1.12], [78.34, 20.16], [73.54, 36.11], [62.54, 52.35], [46, 68.26], [27.15, 77.53], [11.31, 78.87], [-7.66, 76.07], [-26.41, 66.48], [-39, 56.76], [-51.07, 45.81], [-62.88, 33.88], [-72.37, 20.28], [-78.79, 0.26], [-79.51, -18.39], [-71.93, -37.02], [-61.18, -54.52], [-45.44, -67.74], [-28.39, -76.94], [-8.18, -78.92], [6.57, -76.25], [26.05, -66.44], [39.14, -56.33], [53.08, -44.66], [64.47, -31.26], [71.57, -20.35]]) }
+  sketch at_front on xz(thick) { outline = polygon([[73.78, 1.04], [72.53, 18.67], [68.15, 33.46], [57.94, 48.5], [42.65, 63.28], [25.17, 71.86], [10.46, 72.93], [-7.06, 70.1], [-24.2, 60.9], [-35.6, 51.82], [-46.6, 41.8], [-57.59, 31.04], [-66.59, 18.66], [-72.79, 0.24], [-73.67, -17.04], [-66.59, -34.27], [-56.7, -50.53], [-42.1, -62.76], [-26.31, -71.31], [-7.56, -72.95], [6.05, -70.27], [23.86, -60.85], [35.71, -51.41], [48.49, -40.8], [59.07, -28.64], [65.79, -18.7]]) }
+  plate = loft([at_wall, at_front])
+
+  // Tabs for the side and bottom screws, under the rim
+  sketch tab_plan on xz { left = rect(50, 24, center: [-65, 22])
+    right = rect(50, 24, center: [65, -22])
+    bottom = rect(24, 50, center: [-6, -65]) }
+  tabs = extrude(tab_plan, thick)
+
+  // Top tab. The rim hangs on its overhanging top edge.
+  sketch hook_wall on xz { outline = rect(28, 46, center: [-12, 63]) }
+  sketch hook_front on xz(6) { outline = rect(28, 52, center: [-12, 66]) }
+  hook = loft([hook_wall, hook_front])
+  hook_face = extrude(hook_front, thick - 6)
+
+  // Where the arm is glued on
+  frame arm_seat = place(origin: [seat_x, -thick, seat_z], z: [0.55667, -0.66341, 0.50000], x: [0.42027, -0.29428, -0.85836])
+
+  // Round post along the arm, with one flat side. The arm has a hole to match and is glued over it.
+  // why: the flat faces out from the wall, so the arm goes on one way only and can't turn in the wet glue
+  // Its outline starts 32 mm behind the seat, so it meets the slanted plate all round, and is trimmed flush with the wall
+  frame seat_below = place(origin: [seat_x - 32 * 0.55667, -thick + 32 * 0.66341, seat_z - 32 * 0.50000], z: [0.55667, -0.66341, 0.50000], x: [0.42027, -0.29428, -0.85836])
+  sketch post_plan on seat_below { outline = circle(d: post_d, center: [0, 2]) - rect(post_d + 2, 20, center: [0, 2 - post_d / 2 + post_flat - 10]) }
+  post = extrude(post_plan, post_len + 32)
+  sketch wall_side on xz { all = rect(400, 400) }
+  flush_back = cut(wall_side, depth: 200)
+
+  // Four screws into the wall, heads sunk below the face so the rim can cover them
+  // why: each stands clear of the arm seen from the front, so a straight screwdriver reaches it with the arm glued on
+  wall_screws = hole(plate.end, at: [[-12, 81], [-80, 22], [80, -22], [-6, -80]], d: screw_d, counterbore_d: head_d, counterbore_depth: 3.5)
+
+  frame wall_center = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

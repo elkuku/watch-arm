@@ -1,0 +1,6 @@
+partdown 2
+assembly "Straight key test" {
+  use socket = part("wrist_test.part")
+  use key = part("wrist_key.part")
+  joint slide = prismatic(socket.wrist, key.seam, limit: 0..60, at: 0)
+}

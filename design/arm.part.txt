@@ -29,26 +29,38 @@ part "Forearm" {
   sketch beyond on plate_face { all = rect(400, 400) }
   base = cut(beyond, depth: 300)
 
-  // The key's outline, with g more room on each side; e shrinks it for the pointed roof
-  let key_outline = formula(g, e, is: polygon([
-    [-key.width / 2 - g + e + (7 - 6.5 * e / 8), -key.thick / 2 - g + e], [key.width / 2 + g - e - (2.5 - 2 * e / 8), -key.thick / 2 - g + e],
-    [key.width / 2 + g - e, -key.thick / 2 - g + e + (2.5 - 2 * e / 8)], [key.width / 2 + g - e, key.thick / 2 + g - e - (2.5 - 2 * e / 8)],
-    [key.width / 2 + g - e - (2.5 - 2 * e / 8), key.thick / 2 + g - e], [-key.width / 2 - g + e + (2.5 - 2 * e / 8), key.thick / 2 + g - e],
-    [-key.width / 2 - g + e, key.thick / 2 + g - e - (2.5 - 2 * e / 8)], [-key.width / 2 - g + e, -key.thick / 2 - g + e + (7 - 6.5 * e / 8)]]))
+  // Lugs of the twist key: g is the room round them, s the room beside them, a the turn from the locked position
+  let lug_room = formula(g, s, a, is: turn(rect(key.lug_d + 8, key.thick / 2 + 1 + 2 * s, center: [0, key.thick / 4 - 0.5]), a) & circle(d: key.lug_d + 2 * g))
+  let g = key.slide_gap
+  let deep = key.in_arm + 0.5
 
-  // Socket for the key on the hand, with a pointed roof
-  sketch socket_low on xy(1) { outline = key_outline(key.slide_gap, 0) }
-  sketch socket_high on xy(-key.in_arm - 1) { outline = key_outline(key.slide_gap, 0) }
-  sketch socket_peak on xy(-key.in_arm - 9) { outline = key_outline(key.slide_gap, 8) }
-  socket = cut(loft: [socket_low, socket_high])
-  socket_roof = cut(loft: [socket_high, socket_peak])
+  // Round bore that the key's shank turns in
+  sketch bore_plan on xy(1) { disc = circle(d: key.plug_d + 2 * g) }
+  key_bore = cut(bore_plan, depth: deep + 1)
+
+  // Slots that let the lugs in with the hand turned counterclockwise. They are uneven, so it goes in one way only
+  sketch slot_plan on xy(1) { slots = lug_room(g, g, key.lock_turn) }
+  lug_slots = cut(slot_plan, depth: deep + 1)
+
+  // Track that the lugs turn in, under a shoulder. Its end stops the turn where the wrist lines up
+  sketch track_plan on xy(-key.in_arm + key.lug_len + g) { track = lug_room(g, 0.15, 0 deg) + lug_room(g, 0.15, key.lock_turn / 3) + lug_room(g, 0.15, key.lock_turn * 2 / 3) + lug_room(g, g, key.lock_turn) }
+  lug_track = cut(track_plan, depth: key.lug_len + 0.5 + g)
+
+  // Slightly wider mouth, since the first printed layer spreads
+  sketch mouth_plan on xy(1) { mouth = lug_room(g + 0.4, g + 0.4, key.lock_turn) + circle(d: key.plug_d + 2 * g + 0.8) }
+  socket_mouth = cut(mouth_plan, depth: 1.6)
+
+  // Pointed roof over the socket, so it prints without support
+  sketch roof_low on xy(-deep) { disc = circle(d: key.lug_d + 2 * g) }
+  sketch roof_high on xy(-deep - key.lug_d / 2 + 2) { disc = circle(d: 4 + 2 * g) }
+  socket_roof = cut(loft: [roof_low, roof_high])
 
   // Hole for the plate's post, with the same flat side, with room for epoxy all round and 1 mm at its end
   frame hole_mouth = place(origin: [0, 0, -l - 32], z: [0, 0, -1], x: [1, 0, 0])
   sketch hole_plan on hole_mouth { outline = circle(d: plate.post_d + 2 * glue_gap, center: [0, -2]) - rect(plate.post_d + 4, 20, center: [0, plate.post_d / 2 - 2 - plate.post_flat + glue_gap + 10]) }
   post_hole = cut(hole_plan, depth: plate.post_len + 33)
 
-  // Air hole from the post hole up to the key's socket
+  // Air hole from the post hole up to the key's socket roof
   // why: the post fills its hole, so trapped air would push the arm back off the wet glue
   sketch vent_plan on xy(-key.in_arm - 6) { outline = circle(d: 4) }
   vent = cut(vent_plan, depth: length - key.in_arm - 6 - plate.post_len)

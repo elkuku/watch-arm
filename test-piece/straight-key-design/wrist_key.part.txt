@@ -1,0 +1,32 @@
+partdown 2
+part "Wrist key" {
+  material "PLA"
+  color "#e6dfd2"
+  made by print(walls: 4, infill: 50)
+  param width: length = 30 in 20..34 "Width"
+  param thick: length = 18 in 12..22 "Thickness"
+  param in_hand: length = 28 in 20..40 "Length glued into the hand"
+  param in_arm: length = 34 in 20..45 "Length that slides into the arm"
+  param glue_gap: length = 0.15 in 0.05..0.4 "Gap per side in the hand, for glue"
+  param slide_gap: length = 0.25 in 0.1..0.5 "Gap per side in the arm, to slide"
+
+  param bevel: length = 1.2 in 0.6..2 "Bevel on both ends"
+
+  // Outline with one big corner, so the hand only goes in the right way round. g widens it, e shrinks it for the pointed roofs.
+  let outline = formula(g, e, is: polygon([
+    [-width / 2 - g + e + (7 - 6.5 * e / 8), -thick / 2 - g + e], [width / 2 + g - e - (2.5 - 2 * e / 8), -thick / 2 - g + e],
+    [width / 2 + g - e, -thick / 2 - g + e + (2.5 - 2 * e / 8)], [width / 2 + g - e, thick / 2 + g - e - (2.5 - 2 * e / 8)],
+    [width / 2 + g - e - (2.5 - 2 * e / 8), thick / 2 + g - e], [-width / 2 - g + e + (2.5 - 2 * e / 8), thick / 2 + g - e],
+    [-width / 2 - g + e, thick / 2 + g - e - (2.5 - 2 * e / 8)], [-width / 2 - g + e, -thick / 2 - g + e + (7 - 6.5 * e / 8)]]))
+
+  // Seam level is z = 0, the hand above it
+  sketch plan on xy(-in_arm) { bar = outline(0, 0) }
+  body = extrude(plan, in_arm + in_hand)
+
+  // Lead-in on both ends
+  lead_in = chamfer(edges(body.start) + edges(body.end), bevel)
+
+  // Prints lying down, so its layers run along it
+  frame print_bed = place(origin: [0, thick / 2, 0], z: [0, 1, 0])
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,30 +1,42 @@
 partdown 2
-part "Wrist key" {
+part "Wrist twist key" {
+  // Glued into the hand. Its two lugs slide into the arm, then a clockwise turn locks them under a shoulder.
   material "PLA"
   color "#e6dfd2"
   made by print(walls: 4, infill: 50)
-  param width: length = 30 in 20..34 "Width"
+  param width: length = 30 in 20..34 "Width in the hand"
   param thick: length = 18 in 12..22 "Thickness"
   param in_hand: length = 28 in 20..40 "Length glued into the hand"
-  param in_arm: length = 34 in 20..45 "Length that slides into the arm"
+  param in_arm: length = 34 in 28..40 "Length that goes into the arm"
+  param plug_d: length = 24 in 20..26 "Round shank diameter"
+  param lug_d: length = 33 in 30..34 "Diameter across the lugs"
+  param lug_len: length = 6 in 4..8 "Lug length"
+  param lock_turn: angle = 45 in 40..50 "Turn to lock"
   param glue_gap: length = 0.15 in 0.05..0.4 "Gap per side in the hand, for glue"
-  param slide_gap: length = 0.25 in 0.1..0.5 "Gap per side in the arm, to slide"
-
+  param slide_gap: length = 0.3 in 0.15..0.5 "Gap per side in the arm, to turn and slide"
   param bevel: length = 1.2 in 0.6..2 "Bevel on both ends"
 
-  // Outline with one big corner, so the hand only goes in the right way round. g widens it, e shrinks it for the pointed roofs.
-  let outline = formula(g, e, is: polygon([
-    [-width / 2 - g + e + (7 - 6.5 * e / 8), -thick / 2 - g + e], [width / 2 + g - e - (2.5 - 2 * e / 8), -thick / 2 - g + e],
-    [width / 2 + g - e, -thick / 2 - g + e + (2.5 - 2 * e / 8)], [width / 2 + g - e, thick / 2 + g - e - (2.5 - 2 * e / 8)],
-    [width / 2 + g - e - (2.5 - 2 * e / 8), thick / 2 + g - e], [-width / 2 - g + e + (2.5 - 2 * e / 8), thick / 2 + g - e],
-    [-width / 2 - g + e, thick / 2 + g - e - (2.5 - 2 * e / 8)], [-width / 2 - g + e, -thick / 2 - g + e + (7 - 6.5 * e / 8)]]))
+  // Both lugs lie on the bed side of the shank, so they need no support.
+  // why: they are not opposite each other, so the hand only goes in the right way round
+  let lug_plan = formula(is: rect(lug_d + 4, thick / 2 + 1, center: [0, thick / 4 - 0.5]) & circle(d: lug_d))
+  let shank_plan = formula(is: circle(d: plug_d) & rect(plug_d + 4, thick))
 
-  // Seam level is z = 0, the hand above it
-  sketch plan on xy(-in_arm) { bar = outline(0, 0) }
-  body = extrude(plan, in_arm + in_hand)
+  // Head with the lugs, at the far end in the arm. The seam between arm and hand is z = 0
+  sketch head_plan on xy(-in_arm) { outline = shank_plan() + lug_plan() }
+  head = extrude(head_plan, lug_len)
+
+  // Round shank with two flats, which turns in the arm
+  sketch shank_sketch on xy(-in_arm + lug_len) { outline = shank_plan() }
+  shank = extrude(shank_sketch, in_arm - lug_len + 1)
+
+  // Flat bar with one big corner for the hand's pocket, so it can't turn there and goes in one way round
+  sketch bar_plan on xy(1) { bar = polygon([
+    [-width / 2 + 7, -thick / 2], [width / 2 - 2.5, -thick / 2], [width / 2, -thick / 2 + 2.5], [width / 2, thick / 2 - 2.5],
+    [width / 2 - 2.5, thick / 2], [-width / 2 + 2.5, thick / 2], [-width / 2, thick / 2 - 2.5], [-width / 2, -thick / 2 + 7]]) }
+  bar = extrude(bar_plan, in_hand - 1)
 
   // Lead-in on both ends
-  lead_in = chamfer(edges(body.start) + edges(body.end), bevel)
+  lead_in = chamfer(edges(head.start) + edges(bar.end), bevel)
 
   // Prints lying down, so its layers run along it
   frame print_bed = place(origin: [0, thick / 2, 0], z: [0, 1, 0])
