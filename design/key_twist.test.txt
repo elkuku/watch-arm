@@ -1,0 +1,57 @@
+{
+ "title": "Key, forced twist",
+ "format": "2.126",
+ "target": 3,
+ "body": "key",
+ "dependsOn": [
+  "arm",
+  "hand"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1anvmqk692066071:ajsiy,j49yy,qchl7 qscd4 7s8ig 0.358 1110000 0 -12.7 6.3 92.3,v46oo 28u3h 5d3la 0.436 1090000 0 0.8 0.3 -94.9",
+  "touchedWhenRun": [1,1,1],
+  "ranOn": "d1anvmqk692066071z 692100982 4012468665 [-0.858,0.115,0.5] 3940234129 4"
+ },
+ "partBox": [
+  [-16.5,-9,-34],
+  [16.5,9,28]
+ ],
+ "partUp": [-0.858,0.115,0.5],
+ "down": [0.85836,-0.115,-0.5],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Hand",
+   "faces": [
+    "bar flat [1,0,0] from [15,-6.5,1] to [15,6.5,26.8] 0t7z-lpm3-100-@qezy",
+    "bar flat [-1,0,0] from [-15,-2,1] to [-15,6.5,26.8] 0t7z-lpm3-100-@4ymy",
+    "shank flat [0,1,0] from [-13.83,9,-32.8] to [13.83,9,26.8] 0t7z-lpm3-75-@6rea",
+    "shank flat [0,-1,0] from [-8,-9,-32.8] to [12.5,-9,26.8] 0t7z-lpm3-87-@bfqi"
+   ],
+   "between": {
+    "z": [3,26.8]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Stop",
+   "faces": [
+    "head flat [0,-1,0] from [11.96,-1,-32.8] to [16.47,-1,-28] 0t7z-s0yb-100-n0k8-@ryqj"
+   ],
+   "newtons": [0,176.1,0],
+   "supports": false
+  },
+  {
+   "name": "Other lug",
+   "faces": [
+    "shank flat [0,1,0] from [-13.83,9,-32.8] to [13.83,9,26.8] 0t7z-lpm3-75-@6rea"
+   ],
+   "spot": [-13,9,-30.4],
+   "newtons": [0,-176.1,0],
+   "supports": false
+  }
+ ]
+}

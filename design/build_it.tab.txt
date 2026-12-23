@@ -195,7 +195,7 @@
   },
   {
    "title": "Twist the hand on, without glue",
-   "note": "Hold the hand turned {key.lock_turn as angle} counterclockwise, as you look at it from the fingertips. Push it in until the wrist closes, then turn it clockwise until it stops and the wrist lines up. To change a watch, turn it back and pull straight out. Rings go on the fingers.",
+   "note": "Hold the hand turned {key.lock_turn as angle} counterclockwise, as you look at it from the fingertips. Push it in until the wrist closes, then turn it gently clockwise until it stops and the wrist lines up. Don't force it past the stop, or a lug can break. To change a watch, turn it back and pull straight out. Rings go on the fingers.",
    "moves": [
     {
      "add": "key",

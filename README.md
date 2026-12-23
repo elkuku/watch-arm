@@ -10,7 +10,7 @@ A life-size, 3D-printed arm that reaches out of a broken hole in the wall and ho
 
 The arm is glued to the plate for good, and four screws hold the plate to the wall. The broken rim hooks over the plate last, without glue, and hides the screws. A key glued into the hand locks into the arm with a twist.
 
-- **Hand on:** hold it turned 45° counterclockwise, as you look at it from the fingertips. Push it in until the wrist closes, then turn it clockwise until it stops and the wrist lines up.
+- **Hand on:** hold it turned 45° counterclockwise, as you look at it from the fingertips. Push it in until the wrist closes, then turn it gently clockwise until it stops and the wrist lines up. Don't force it past the stop, or a lug can break.
 - **Hand off:** turn it back counterclockwise and pull straight out.
 
 Once turned, the hand is meant not to pull straight off. Nothing stops someone turning it back.
@@ -27,13 +27,14 @@ Set up for an Anycubic Kobra S1 (250 × 250 × 250 mm bed, 0.4 mm nozzle). Every
 
 | Piece | Color | Filament | Walls | Infill | Layer | Placement |
 |---|---|---|---|---|---|---|
-| Key | Ivory | 417 g with arm and hand, plus brims | 4 | 50% | 0.2 mm | Lying on its flat side |
+| Key | Ivory | 430 g with arm and hand, plus brims | 4 | 100% | 0.2 mm | Lying on its flat side |
 | Arm | Ivory | see key | 5 | 35% | 0.2 mm | Wrist down, wide brim |
 | Hand | Ivory | see key | 4 | 30% | 0.16 mm | Wrist down, wide brim |
 | Plate | Dark brown or black | 229 g | 6 | 60% | 0.2 mm | Back face down |
 | Rim | White or wall color | 98 g | 3 | 10% | 0.2 mm | Flat side down, centered, no brim |
 
 - Print a [test piece](#test-pieces) before the arm and hand.
+- **The key must print solid (100% infill).** At 50% it was too weak in the stress test.
 - The plate, rim, arm and key have all changed since the first version. Don't mix them with older prints of any of the four.
 - Check in the slicer that the walls and infill match this table. Some slicers ignore the settings in a 3MF, and the strength depends on them.
 - The rim is 224 × 223 mm, so it nearly fills the bed. The slots in its back print as bridges of up to 33 mm.
@@ -46,10 +47,10 @@ Small prints of just the wrist joint, to check the fit on your printer before th
 
 | Test piece | What to check | Filament |
 |---|---|---|
-| [Twist lock](test-piece/twist-lock-test.3mf) (left), used in the current arm | The key turns by hand until it stops, and doesn't pull out once turned | about 67 g |
+| [Twist lock](test-piece/twist-lock-test.3mf) (left), used in the current arm | The key turns by hand until it stops, and doesn't pull out once turned | about 79 g |
 | [Straight key](test-piece/straight-key-test.3mf) (right), the earlier joint | The key slides in and out easily without wobbling much | about 70 g |
 
-- If the twist lock fits well, you can use its key in the real hand.
+- If the twist lock fits well, you can use its key in the real hand, as long as it was printed at 100% infill. An earlier version of this file used 50%, which is fine for trying the fit but not for the finished arm.
 - If it's too tight or too loose, change `slide_gap` in the key (now 0.3 mm per side) before printing the arm.
 - The straight key is only for comparison. It doesn't fit the current arm.
 
@@ -70,7 +71,7 @@ Small prints of just the wrist joint, to check the fit on your printer before th
 5. **Screw it to the wall.** All four screws can be reached straight from the front, past the arm. Their heads must sit below the face of the plate, or the rim won't go on.
 6. **Hang the rim over the screws.** Sand any sharp print edges first. With the hand off, pass the rim over the arm, top edge up. Tilt its bottom about 4 cm away from the wall, hook its top slot over the plate's top tab, then swing the bottom in flat. No glue. To reach the screws again, swing the bottom out first, then lift.
 7. **Glue the key into the hand.** Epoxy on the flat bar end only, 28 mm long. It goes in one way round, by its big cut corner. Push until it stops, with 34 mm of the round end sticking out. Keep glue off the round end and the lugs, and let it cure fully.
-8. **Twist the hand on, without glue.** Watches first, then the hand: push it in turned 45° counterclockwise, then turn it clockwise until the wrist lines up. Rings go on the fingers.
+8. **Twist the hand on, without glue.** Watches first, then the hand: push it in turned 45° counterclockwise, then turn it gently clockwise until the wrist lines up, and stop there. Rings go on the fingers.
 
 ## Wrist joint options
 
@@ -90,20 +91,25 @@ The concept model of the twist lock turned 60°. The real one turns 45°.
 
 ## Estimated strength
 
-**The current version hasn't been tested.** These figures are for an earlier one, with a fully round post and a straight key. The target was 3 times what's needed.
+Computer estimates for the current version. The target is 3 times what's needed.
 
-| Load | Part | Estimate |
+| Part | 10 kg pull down on the knuckles | 1.5 kg left on for 1,000 hours |
 |---|---|---|
-| 10 kg pull on the knuckles | Plate and post | 3.2 times |
-| 1.5 kg left on for 1,000 hours | Plate and post | 4.2 times |
+| Plate and post | 3.3 times | 4.3 times |
+| Arm, glued on | 7.4 times | not run |
+| Arm, if the glue lets go | 3.2 times | 4.3 times |
+| Arm, socket for the twist lock | 4.4 times | 5.9 times |
+| Key, printed solid | 5.7 times | 7.6 times |
 
-What has changed or was never tested:
+| Other load on the twist lock | Arm socket | Key |
+|---|---|---|
+| 10 kg straight pull on the locked hand | 8.7 times | 11.9 times (run at 50% infill) |
+| Hand forced hard past its stop (5 N·m) | 6.3 times | **2.1 times, below the target** |
 
-- **Post:** it now has a flat side, so it is slightly slimmer than the one measured.
-- **Arm:** only checked roughly, in the first screwed-on version (about 3.3 times). It is now thinner in places: 6 mm beside the post and about 4 mm at the wrist opening.
-- **Glue joint:** a hand estimate only, about 0.5 MPa under the 10 kg pull. That is low for epoxy on roughened PLA.
+- **Turn the hand gently.** The weak spot is the corner where a lug meets the key's shank. A poor print could break there at about 3.8 N·m.
+- **Key:** its figures depend on an estimate of how it touches the socket, so they are less certain than the rest.
 - **Wall plugs:** in the 10 kg pull the top screw takes about 18 kg, mostly straight out of the wall, so choose good plugs.
-- **Not tested at all:** the twist lock, the rim's hook, the plugs themselves, knocks and heat.
+- **Not tested:** the plugs and screws, the glue itself, the hand and fingers in this version, the rim's hook, wear, knocks, heat and a badly fitting print.
 
 Try it with something inexpensive before a valuable watch.
 

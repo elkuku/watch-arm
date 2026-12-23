@@ -3,7 +3,7 @@ part "Wrist twist key" {
   // Glued into the hand. Its two lugs slide into the arm, then a clockwise turn locks them under a shoulder.
   material "PLA"
   color "#e6dfd2"
-  made by print(walls: 4, infill: 50)
+  made by print(walls: 4, infill: 100)
   param width: length = 30 in 20..34 "Width in the hand"
   param thick: length = 18 in 12..22 "Thickness"
   param in_hand: length = 28 in 20..40 "Length glued into the hand"
