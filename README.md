@@ -93,6 +93,10 @@ The concept model of the twist lock turned 60°. The real one turns 45°.
 
 Computer estimates for the current version. The target is 3 times what's needed.
 
+![Stress test of the plate and post under a 10 kg pull, with a safety factor of 3.3](stress-test.png)
+
+*The plate and post in the 10 kg pull. Red is the most stressed, blue the least, and the bending is exaggerated 16 times. The peak is beside the top screw.*
+
 | Part | 10 kg pull down on the knuckles | 1.5 kg left on for 1,000 hours |
 |---|---|---|
 | Plate and post | 3.3 times | 4.3 times |
@@ -124,6 +128,7 @@ Try it with something inexpensive before a valuable watch.
 | `plate.stl`, `rim.stl`, `arm.stl`, `hand.stl`, `key.stl` | One piece each, without settings |
 | [`test-piece/`](test-piece) | Small test prints of the twist lock and the earlier straight key, with their sources |
 | [`joint-options.png`](joint-options.png) | Picture of the wrist joints compared above |
+| [`stress-test.png`](stress-test.png) | Picture of the stress test on the plate and post |
 | [`design/`](design) | Editable source in Partdown, the text CAD format of Claude's 3D Builds |
 | [`design/scripts/`](design/scripts) | `gen.py` writes the hand, and `rim.py` the plate and rim. Run them from inside that folder |
 | [`guide-source/`](guide-source) | HTML and pictures behind the PDF |
